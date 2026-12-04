@@ -135,6 +135,32 @@
 
   .hero { padding: 72px 0 40px; }
 
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.4fr .85fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .portrait {
+    margin: 0;
+    justify-self: end;
+    width: 100%;
+    max-width: 330px;
+  }
+
+  .portrait img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 18%;
+    border-radius: 26px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    background: var(--bg-soft);
+  }
+
   .badge {
     display: inline-flex;
     align-items: center;
@@ -437,6 +463,8 @@
   footer a { text-decoration: none; border-bottom: 1px solid var(--line); }
 
   @media (max-width: 840px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+    .portrait { justify-self: start; order: -1; max-width: 220px; }
     .skill-grid, .edu-grid { grid-template-columns: 1fr; }
     .nav-links { display: none; }
     .contact { padding: 40px 24px; }
@@ -467,16 +495,24 @@
 
 <main id="top">
   <div class="wrap hero">
-    <div class="badge"><i></i>Senior Software Engineer &middot; Circana</div>
-    <h1>Hi, I'm Shruti &mdash; I build <em>full-stack web products</em> with Angular and Java.</h1>
-    <p class="lead">
-      Seven years of software engineering across three teams in Bengaluru, with six years deep in
-      Angular and three in Java. I work end to end &mdash; from the interface people use to the
-      services behind it &mdash; and I care about code that stays maintainable long after it ships.
-    </p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="https://www.linkedin.com/in/shruti-rajpoot/" target="_blank" rel="noopener">Connect on LinkedIn</a>
-      <a class="btn btn-ghost" href="#experience">View my experience</a>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="badge"><i></i>Senior Software Engineer &middot; Circana</div>
+        <h1>Hi, I'm Shruti &mdash; I build <em>full-stack web products</em> with Angular and Java.</h1>
+        <p class="lead">
+          Seven years of software engineering across three teams in Bengaluru, with six years deep in
+          Angular and three in Java. I work end to end &mdash; from the interface people use to the
+          services behind it &mdash; and I care about code that stays maintainable long after it ships.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/shruti-rajpoot/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+          <a class="btn btn-ghost" href="#experience">View my experience</a>
+        </div>
+      </div>
+
+      <figure class="portrait">
+        <img src="assets/shruti-rajpoot.webp" alt="Shruti Rajpoot" decoding="async">
+      </figure>
     </div>
 
     <div class="stats">
