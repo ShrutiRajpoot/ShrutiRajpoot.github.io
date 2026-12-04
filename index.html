@@ -1,7 +1,681 @@
-<html>
-<head></head>
-<body>
-Hi I am Shruti Rajpoot
-</body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shruti Rajpoot — Senior Software Engineer</title>
+<meta name="description" content="Shruti Rajpoot is a Senior Software Engineer at Circana in Bengaluru, building full-stack web applications with Angular and Java.">
+<style>
+  :root {
+    --bg: #fbf6ee;
+    --bg-soft: #f4ebdf;
+    --surface: #fffdfa;
+    --ink: #241d17;
+    --ink-soft: #6b5c4e;
+    --line: #e6d8c7;
+    --accent: #b06a37;
+    --accent-soft: #f2e2d2;
+    --shadow: 0 1px 2px rgba(36, 29, 23, .05), 0 18px 40px -28px rgba(36, 29, 23, .35);
+    --radius: 18px;
+    --max: 1080px;
+  }
 
+  [data-theme="dark"] {
+    --bg: #16110d;
+    --bg-soft: #1e1813;
+    --surface: #211a14;
+    --ink: #f5ece1;
+    --ink-soft: #b3a294;
+    --line: #33291f;
+    --accent: #e0a06a;
+    --accent-soft: #33251a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 18px 40px -28px rgba(0, 0, 0, .8);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(60rem 40rem at 85% -10%, var(--accent-soft), transparent 70%),
+      radial-gradient(40rem 30rem at -10% 20%, var(--bg-soft), transparent 70%);
+    z-index: -1;
+  }
+
+  a { color: inherit; }
+
+  h1, h2, h3 { line-height: 1.15; letter-spacing: -.02em; margin: 0; }
+
+  .wrap {
+    width: 100%;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(12px);
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    height: 64px;
+  }
+
+  .brand {
+    font-weight: 700;
+    letter-spacing: -.02em;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: auto;
+  }
+
+  .brand span.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 22px;
+    font-size: .9rem;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--ink-soft);
+    transition: color .15s ease;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+  .theme-btn {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1;
+    transition: border-color .15s ease, transform .15s ease;
+  }
+
+  .theme-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+  .hero { padding: 72px 0 40px; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .8rem;
+    font-weight: 500;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-soft);
+    padding: 6px 13px;
+    border-radius: 999px;
+    margin-bottom: 24px;
+  }
+
+  .badge i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 5.6vw, 3.6rem);
+    max-width: 22ch;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero p.lead {
+    margin: 22px 0 0;
+    max-width: 56ch;
+    font-size: 1.06rem;
+    color: var(--ink-soft);
+  }
+
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-size: .93rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+
+  .btn-ghost {
+    border-color: var(--line);
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .btn-ghost:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 56px;
+  }
+
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 22px 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .stat b {
+    display: block;
+    font-size: 1.9rem;
+    letter-spacing: -.03em;
+    line-height: 1.1;
+  }
+
+  .stat span {
+    display: block;
+    margin-top: 6px;
+    font-size: .82rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--ink-soft);
+  }
+
+  section { padding: 76px 0; }
+
+  .eyebrow {
+    font-size: .78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: var(--accent);
+    margin: 0 0 12px;
+  }
+
+  section h2 {
+    font-size: clamp(1.6rem, 3.2vw, 2.15rem);
+    margin-bottom: 14px;
+  }
+
+  section > .wrap > p.intro {
+    margin: 0 0 40px;
+    max-width: 62ch;
+    color: var(--ink-soft);
+  }
+
+  .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px;
+    box-shadow: var(--shadow);
+  }
+
+  .card h3 {
+    font-size: 1rem;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .card h3::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: none;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chips li {
+    font-size: .82rem;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .timeline {
+    display: grid;
+    gap: 16px;
+    border-left: 2px solid var(--line);
+    padding-left: 28px;
+    margin-left: 6px;
+  }
+
+  .job { position: relative; }
+
+  .job::before {
+    content: "";
+    position: absolute;
+    left: -35px;
+    top: 30px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--line);
+  }
+
+  .job.current::before {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+
+  .job-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px 14px;
+  }
+
+  .job-head h3 { font-size: 1.1rem; }
+
+  .job-head .company {
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .job-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-top: 4px;
+    font-size: .84rem;
+    color: var(--ink-soft);
+  }
+
+  .job p {
+    margin: 12px 0 14px;
+    color: var(--ink-soft);
+    font-size: .95rem;
+    max-width: 68ch;
+  }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 16px;
+  }
+
+  .edu-grid .card p {
+    margin: 8px 0 0;
+    color: var(--ink-soft);
+    font-size: .92rem;
+  }
+
+  .edu-grid .card .meta {
+    font-size: .82rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--accent);
+    font-weight: 600;
+    margin: 0 0 6px;
+  }
+
+  .contact {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 52px 40px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+
+  .contact h2 { margin-bottom: 12px; }
+
+  .contact p {
+    margin: 0 auto 30px;
+    max-width: 52ch;
+    color: var(--ink-soft);
+  }
+
+  .contact-lines {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 34px;
+    font-size: .9rem;
+    color: var(--ink-soft);
+    margin-bottom: 30px;
+  }
+
+  .contact-lines a { text-decoration: none; border-bottom: 1px solid var(--line); }
+  .contact-lines a:hover { border-color: var(--accent); color: var(--ink); }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 26px 0 40px;
+    font-size: .84rem;
+    color: var(--ink-soft);
+  }
+
+  footer .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    justify-content: space-between;
+  }
+
+  footer a { text-decoration: none; border-bottom: 1px solid var(--line); }
+
+  @media (max-width: 840px) {
+    .skill-grid, .edu-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .contact { padding: 40px 24px; }
+    section { padding: 60px 0; }
+    .hero { padding: 56px 0 32px; }
+  }
+
+  @media (max-width: 560px) {
+    .stats { grid-template-columns: 1fr; }
+    .timeline { padding-left: 22px; }
+    .job::before { left: -29px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="dot"></span>Shruti Rajpoot</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle colour theme">&#9789;</button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="badge"><i></i>Senior Software Engineer &middot; Circana</div>
+    <h1>Hi, I'm Shruti &mdash; I build <em>full-stack web products</em> with Angular and Java.</h1>
+    <p class="lead">
+      Seven years of software engineering across three teams in Bengaluru, with six years deep in
+      Angular and three in Java. I work end to end &mdash; from the interface people use to the
+      services behind it &mdash; and I care about code that stays maintainable long after it ships.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://www.linkedin.com/in/shruti-rajpoot/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      <a class="btn btn-ghost" href="#experience">View my experience</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>7+</b><span>Years in engineering</span></div>
+      <div class="stat"><b>6</b><span>Years with Angular</span></div>
+      <div class="stat"><b>3</b><span>Years with Java</span></div>
+    </div>
+  </div>
+</main>
+
+<section id="skills">
+  <div class="wrap">
+    <p class="eyebrow">Technical skills</p>
+    <h2>What I work with</h2>
+    <p class="intro">
+      A full-stack toolkit centred on the Angular and Java ecosystems, with an emphasis on
+      well-tested, well-structured front ends.
+    </p>
+
+    <div class="skill-grid">
+      <div class="card">
+        <h3>Frontend</h3>
+        <ul class="chips">
+          <li>Angular</li>
+          <li>TypeScript</li>
+          <li>JavaScript</li>
+          <li>HTML5</li>
+          <li>CSS3</li>
+          <li>Responsive UI</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Backend</h3>
+        <ul class="chips">
+          <li>Java</li>
+          <li>REST APIs</li>
+          <li>Full-stack development</li>
+          <li>Service integration</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Testing &amp; practice</h3>
+        <ul class="chips">
+          <li>Unit testing</li>
+          <li>Angular testing</li>
+          <li>Code review</li>
+          <li>Agile delivery</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <p class="eyebrow">Experience</p>
+    <h2>Seven years, three teams</h2>
+    <p class="intro">
+      From an engineering graduate at Bosch to senior full-stack engineer at Circana.
+    </p>
+
+    <div class="timeline">
+      <article class="job current card">
+        <div class="job-head">
+          <h3>Senior Software Engineer</h3>
+          <span class="company">Circana</span>
+        </div>
+        <div class="job-meta">
+          <span>Feb 2024 &mdash; Present</span>
+          <span>Bengaluru, Karnataka, India</span>
+        </div>
+        <p>
+          Building and maintaining full-stack applications across Angular front ends and Java
+          services, owning features from implementation through release and supporting the
+          engineers around me on code quality.
+        </p>
+        <ul class="chips">
+          <li>Angular</li>
+          <li>Java</li>
+          <li>Full stack</li>
+        </ul>
+      </article>
+
+      <article class="job card">
+        <div class="job-head">
+          <h3>Senior Engineer (Harman)</h3>
+          <span class="company">Circana</span>
+        </div>
+        <div class="job-meta">
+          <span>Feb 2023 &mdash; Feb 2024</span>
+          <span>Bengaluru, Karnataka, India</span>
+        </div>
+        <p>
+          Delivered Angular and Java work for the Harman account, turning product requirements
+          into shipped features alongside a cross-functional delivery team.
+        </p>
+        <ul class="chips">
+          <li>Angular</li>
+          <li>Java</li>
+          <li>Client delivery</li>
+        </ul>
+      </article>
+
+      <article class="job card">
+        <div class="job-head">
+          <h3>Software Developer</h3>
+          <span class="company">Bosch India</span>
+        </div>
+        <div class="job-meta">
+          <span>Jul 2019 &mdash; Feb 2023</span>
+          <span>Bengaluru, Karnataka, India</span>
+        </div>
+        <p>
+          Three and a half years developing web applications with Angular and Java, growing from
+          building individual screens to taking ownership of complete features.
+        </p>
+        <ul class="chips">
+          <li>Angular</li>
+          <li>Java</li>
+          <li>Web applications</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <p class="eyebrow">Education &amp; certification</p>
+    <h2>Where it started</h2>
+
+    <div class="edu-grid">
+      <div class="card">
+        <p class="meta">2015 &mdash; 2019</p>
+        <h3>Bachelor of Technology, Computer Science &amp; Engineering</h3>
+        <p>Shri Ramswaroop Memorial College of Engineering and Management, Lucknow</p>
+      </div>
+      <div class="card">
+        <p class="meta">July 2022 &middot; Udemy</p>
+        <h3>Angular Testing Masterclass</h3>
+        <p>A focused certification on testing Angular applications, complementing my day-to-day
+          front-end work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <p class="eyebrow">Contact</p>
+      <h2>Let's talk</h2>
+      <p>
+        I'm based in Bengaluru and always happy to connect about full-stack engineering, Angular
+        architecture, or opportunities on a strong product team.
+      </p>
+      <div class="contact-lines">
+        <span>Bengaluru, Karnataka, India</span>
+        <a href="https://www.linkedin.com/in/shruti-rajpoot/" target="_blank" rel="noopener">linkedin.com/in/shruti-rajpoot</a>
+      </div>
+      <a class="btn btn-primary" href="https://www.linkedin.com/in/shruti-rajpoot/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="year">2026</span> Shruti Rajpoot &middot; Senior Software Engineer</span>
+    <a href="#top">Back to top &uarr;</a>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById("themeBtn");
+    var stored = null;
+    try { stored = localStorage.getItem("theme"); } catch (e) {}
+
+    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var theme = stored || (prefersDark ? "dark" : "light");
+
+    function apply(next) {
+      theme = next;
+      root.setAttribute("data-theme", next);
+      btn.innerHTML = next === "dark" ? "&#9728;" : "&#9789;";
+      btn.setAttribute("aria-label", next === "dark" ? "Switch to light theme" : "Switch to dark theme");
+    }
+
+    apply(theme);
+
+    btn.addEventListener("click", function () {
+      apply(theme === "dark" ? "light" : "dark");
+      try { localStorage.setItem("theme", theme); } catch (e) {}
+    });
+
+    var year = document.getElementById("year");
+    if (year) { year.textContent = new Date().getFullYear(); }
+  })();
+</script>
+</body>
 </html>
